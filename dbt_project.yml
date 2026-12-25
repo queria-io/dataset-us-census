@@ -1,0 +1,35 @@
+name: "us_census"
+version: "1.0.0"
+
+vars:
+  # 公開するテーブル名から層・スキーマ名・データセット名を外す（shared/macros/generate_alias_name.sql）
+  public_names: true
+  # ACS の表と列は国勢調査局の表 ID・変数名（B19013、B19013_001E など）のままにする。
+  # 配布元の資料やほかの道具の SQL と同じ名前で引けるように
+  standard_tables: ["acs.*"]
+
+profile: "us_census"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros", "shared/macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  us_census:
+    +database: us_census
+    +materialized: table
+    # raw は取得したまま、stg は型付けと列名の付け替え。どちらも mart の SQL に展開し、テーブルは作らない
+    acs:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    geography:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

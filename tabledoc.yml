@@ -1,0 +1,80 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: us_census
+title:
+  ja: 米国国勢調査局の地域統計（ACS）と境界
+  en: U.S. Census Bureau American Community Survey and boundaries
+description:
+  ja: |-
+    米国国勢調査局（U.S. Census Bureau）が公表する、米国の地域ごとの人口・所得・住宅・学歴・通勤などの統計と、地域の境界です。アメリカン・コミュニティ・サーベイ（ACS）の 5 年推計（2020〜2024 年）の主要な 26 表を、全国・州・郡・市や町・都市圏・郵便番号区域・tract・block group ごとに持ちます。
+
+    出典は米国国勢調査局です。推計値と誤差の幅は公表された数値のままで、値が無いことを表す負の数を NULL に直し、地域の種類とコードの列を加えています。境界は同局の Cartographic Boundary Files です。
+
+    TIGER/Line® は米国国勢調査局の登録商標です。このデータセットは同局が作成・承認したものではありません。
+  en: |-
+    Population, income, housing, education, commuting and other statistics for areas of the United States, with the boundaries of the areas, published by the U.S. Census Bureau. The dataset has 26 key tables from the American Community Survey (ACS) 5-year estimates for 2020–2024, for the nation, states, counties, places, metropolitan areas, ZIP Code Tabulation Areas, census tracts and block groups.
+
+    The source is the U.S. Census Bureau. Estimates and margins of error are the published values. Negative codes that stand for missing values are changed to NULL, and columns for the kind and code of each area are added. Boundaries come from the Cartographic Boundary Files.
+
+    TIGER/Line® is a registered trademark of the U.S. Census Bureau. This dataset is not produced or endorsed by the Census Bureau.
+topics:
+  - 米国
+  - アメリカ
+  - 人口
+  - 所得
+  - 世帯
+  - 住宅
+  - 家賃
+  - 学歴
+  - 通勤
+  - 貧困
+  - 郡
+  - 境界
+  - United States
+  - demographics
+  - census tract
+synonyms:
+  - American Community Survey
+  - ACS
+  - アメリカン・コミュニティ・サーベイ
+  - U.S. Census Bureau
+  - 米国国勢調査局
+  - FIPS
+  - ZCTA
+language: ja
+spatial_coverage: [US]
+temporal_coverage:
+  start: "2020-01-01"
+  end: "2024-12-31"
+
+licenses:
+  - id: us-public-domain
+    title: U.S. Public Domain
+    url: https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2024/TGRSHP2024_TechDoc.pdf
+    commercial_use: true
+    share_alike: false
+    attribution_required: false
+
+sources:
+  - id: acs
+    title: "U.S. Census Bureau: American Community Survey 5-Year Estimates, 2020-2024 (Table-Based Summary File)"
+    url: https://www.census.gov/programs-surveys/acs/data/summary-file.html
+  - id: boundaries
+    title: "U.S. Census Bureau: Cartographic Boundary Files, 2024 (ZCTA: 2020)"
+    url: https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+
+contributors:
+  - id: census
+    title: U.S. Census Bureau
+    url: https://www.census.gov/
+    roles: [rightsHolder]
+
+update_frequency: yearly
+schemas:
+  - name: acs
+    title:
+      ja: アメリカン・コミュニティ・サーベイ（ACS）5 年推計
+      en: American Community Survey 5-year estimates
+  - name: geography
+    title:
+      ja: 地域コードと境界
+      en: Area codes and boundaries

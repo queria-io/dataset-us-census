@@ -1,0 +1,62 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: ACS の項目の一覧
+  en: ACS variables
+description:
+  ja: |-
+    このデータセットに入れた ACS の 26 表の項目の一覧です。1 行が 1 項目です。どの列が何を表すかを英語名で検索できます。
+  en: |-
+    Variables of the 26 ACS tables in this dataset. One row is one variable. Search the labels to find which column holds what.
+primary_key: [variable_id]
+sources: [acs]
+columns:
+  - name: variable_id
+    title:
+      ja: 変数名
+      en: Variable name
+    description:
+      ja: 例は B19013_001。末尾に E を付けると推計値、M を付けると誤差の幅の列名になる
+      en: Such as B19013_001. Add E for the name of the estimate column, or M for the margin of error
+  - name: table_id
+    title:
+      ja: 表 ID
+      en: Table ID
+    description:
+      ja: 小文字にすると、このスキーマの表の名前になる
+      en: In lower case, this is the name of the table in this schema
+  - name: table_title
+    title:
+      ja: 表の題名（英語）
+      en: Table title
+  - name: universe
+    title:
+      ja: 対象（英語）
+      en: Universe
+    description:
+      ja: 集計の対象になる人・世帯・住宅
+      en: The people, households or housing units that the table counts
+  - name: label
+    title:
+      ja: 項目名（英語）
+      en: Label
+  - name: path
+    title:
+      ja: 上の見出しからの項目名（英語）
+      en: Full label
+    description:
+      ja: 見出しを / でつないだ名前。例は Male / Under 5 years
+      en: Labels joined from the top heading with /, such as Male / Under 5 years
+  - name: depth
+    title:
+      ja: 項目の深さ
+      en: Depth
+    description:
+      ja: 表の中での字下げの段数。0 が最も上
+      en: Level of indentation in the table. 0 is the top
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: 配布元の項目の一覧
+      en: The source list of table items

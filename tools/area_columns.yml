@@ -1,0 +1,48 @@
+  - name: geo_id
+    title:
+      ja: 地域 ID
+      en: Geographic identifier
+    description:
+      ja: 配布元の GEO_ID。geography.areas の geo_id と同じ。例は 0500000US06037（ロサンゼルス郡）
+      en: The source's GEO_ID, the same as geo_id in geography.areas. An example is 0500000US06037 (Los Angeles County)
+  - name: area_level
+    title:
+      ja: 地域の種類
+      en: Kind of area
+    description:
+      ja: nation は全国、state は州、county は郡、place は市や町、metropolitan_area は都市圏、zip_code_area は郵便番号区域（ZCTA）、tract は約 4,000 人の区画、block_group は tract を分けた区画
+      en: One of nation, state, county, place (cities and towns), metropolitan_area (metropolitan and micropolitan areas), zip_code_area (ZIP Code Tabulation Areas), tract (about 4,000 people) and block_group (parts of a tract)
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: GEO_ID の US より後ろ。州は 2 桁、郡は 5 桁、tract は 11 桁、block group は 12 桁の FIPS コード、市や町は 7 桁、都市圏と郵便番号区域は 5 桁。全国は US
+      en: The part of GEO_ID after US. FIPS codes of 2 digits for states, 5 for counties, 11 for tracts and 12 for block groups, 7 digits for places, and 5 for metropolitan areas and ZIP Code Tabulation Areas. US for the nation
+  - name: area_name
+    title:
+      ja: 地域名（英語）
+      en: Area name
+  - name: state_code
+    title:
+      ja: 州コード
+      en: State code
+    description:
+      ja: 2 桁の FIPS コード。全国・都市圏・郵便番号区域は NULL
+      en: 2-digit FIPS code. NULL for the nation, metropolitan areas and ZIP Code Tabulation Areas
+  - name: county_code
+    title:
+      ja: 郡コード
+      en: County code
+    description:
+      ja: 州コードを含む 5 桁の FIPS コード。郡・tract・block group だけにある
+      en: 5-digit FIPS code including the state code. Only for counties, tracts and block groups
+  - name: period_start
+    title:
+      ja: 調査期間の始まり
+      en: Start of the survey period
+  - name: period_end
+    title:
+      ja: 調査期間の終わり
+      en: End of the survey period
