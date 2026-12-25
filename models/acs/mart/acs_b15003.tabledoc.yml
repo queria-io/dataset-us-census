@@ -1,0 +1,283 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: "最終学歴別の人口（25 歳以上）（B15003）"
+  en: "Educational Attainment for the Population 25 Years and Over (B15003)"
+description:
+  ja: |-
+    米国の最終学歴別の人口（25 歳以上）です。1 行が 1 地域です。対象は25 歳以上の人口で、配布元の表 ID は B15003 です。
+    
+    - 列名は変数名のままです。末尾が E の列は推計値、M の列は 90% の信頼水準の誤差の幅です。推計値 ± 誤差の幅が信頼区間になります
+    - 2020〜2024 年の 5 年間に集めた標本による平均で、ある 1 年の値ではありません
+    - area_level で地域の種類を 1 つに絞ってから集計してください。全国から block group まで 8 種類の地域が同じ表に入っています
+    - 全国の値は 50 州とワシントン D.C. の合計で、プエルトリコを含みません。州と郡の行にはプエルトリコもあります
+    - ニューヨーク州サフォーク郡の tract 14 件と block group 39 件は、配布元のファイルに入っていません。この郡の値は郡の行を使ってください
+    - 推計値が NULL の地域は、標本が足りないなどで値が公表されていません。誤差の幅だけが NULL の地域は、誤差を計算できないか、人口推計に合わせて調整した値です
+    - 小さい地域ほど誤差が大きくなります。tract や block group を比べるときは誤差の幅も見てください
+  en: |-
+    Educational Attainment for the Population 25 Years and Over. One row is one area. The universe is population 25 years and over, and the source table ID is B15003.
+    
+    - Column names are the Census Bureau's variable names. Columns ending in E are estimates, and columns ending in M are margins of error at the 90 percent confidence level. The estimate plus or minus the margin of error gives the confidence interval
+    - Values are averages over the five years of samples collected from 2020 through 2024, not values for a single year
+    - Filter area_level to one kind of area before aggregating. The table holds eight kinds of areas, from the nation to block groups
+    - The nation is the total of the 50 states and the District of Columbia, without Puerto Rico. State and county rows include Puerto Rico
+    - The source files leave out 14 tracts and 39 block groups in Suffolk County, New York. Use the county row for that county
+    - A NULL estimate means that the value was not published, for example because the sample was too small. A NULL margin of error next to an estimate means that it could not be computed or that the estimate is controlled to the official population estimates
+    - Smaller areas have larger margins of error, so check them when you compare tracts or block groups
+primary_key: [geo_id]
+sources: [acs]
+columns:
+  - name: geo_id
+    title:
+      ja: 地域 ID
+      en: Geographic identifier
+    description:
+      ja: 配布元の GEO_ID。geography.areas の geo_id と同じ。例は 0500000US06037（ロサンゼルス郡）
+      en: The source's GEO_ID, the same as geo_id in geography.areas. An example is 0500000US06037 (Los Angeles County)
+  - name: area_level
+    title:
+      ja: 地域の種類
+      en: Kind of area
+    description:
+      ja: nation は全国、state は州、county は郡、place は市や町、metropolitan_area は都市圏、zip_code_area は郵便番号区域（ZCTA）、tract は約 4,000 人の区画、block_group は tract を分けた区画
+      en: One of nation, state, county, place (cities and towns), metropolitan_area (metropolitan and micropolitan areas), zip_code_area (ZIP Code Tabulation Areas), tract (about 4,000 people) and block_group (parts of a tract)
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: GEO_ID の US より後ろ。州は 2 桁、郡は 5 桁、tract は 11 桁、block group は 12 桁の FIPS コード、市や町は 7 桁、都市圏と郵便番号区域は 5 桁。全国は US
+      en: The part of GEO_ID after US. FIPS codes of 2 digits for states, 5 for counties, 11 for tracts and 12 for block groups, 7 digits for places, and 5 for metropolitan areas and ZIP Code Tabulation Areas. US for the nation
+  - name: area_name
+    title:
+      ja: 地域名（英語）
+      en: Area name
+  - name: state_code
+    title:
+      ja: 州コード
+      en: State code
+    description:
+      ja: 2 桁の FIPS コード。全国・都市圏・郵便番号区域は NULL
+      en: 2-digit FIPS code. NULL for the nation, metropolitan areas and ZIP Code Tabulation Areas
+  - name: county_code
+    title:
+      ja: 郡コード
+      en: County code
+    description:
+      ja: 州コードを含む 5 桁の FIPS コード。郡・tract・block group だけにある
+      en: 5-digit FIPS code including the state code. Only for counties, tracts and block groups
+  - name: period_start
+    title:
+      ja: 調査期間の始まり
+      en: Start of the survey period
+  - name: period_end
+    title:
+      ja: 調査期間の終わり
+      en: End of the survey period
+  - name: B15003_001E
+    title:
+      ja: "総数"
+      en: "Total"
+  - name: B15003_001M
+    title:
+      ja: "総数（誤差の幅）"
+      en: "Total (margin of error)"
+  - name: B15003_002E
+    title:
+      ja: "修了した学校がない"
+      en: "No schooling completed"
+  - name: B15003_002M
+    title:
+      ja: "修了した学校がない（誤差の幅）"
+      en: "No schooling completed (margin of error)"
+  - name: B15003_003E
+    title:
+      ja: "保育園・幼稚園"
+      en: "Nursery school"
+  - name: B15003_003M
+    title:
+      ja: "保育園・幼稚園（誤差の幅）"
+      en: "Nursery school (margin of error)"
+  - name: B15003_004E
+    title:
+      ja: "幼稚園年長（Kindergarten）"
+      en: "Kindergarten"
+  - name: B15003_004M
+    title:
+      ja: "幼稚園年長（Kindergarten）（誤差の幅）"
+      en: "Kindergarten (margin of error)"
+  - name: B15003_005E
+    title:
+      ja: "1 年生"
+      en: "1st grade"
+  - name: B15003_005M
+    title:
+      ja: "1 年生（誤差の幅）"
+      en: "1st grade (margin of error)"
+  - name: B15003_006E
+    title:
+      ja: "2 年生"
+      en: "2nd grade"
+  - name: B15003_006M
+    title:
+      ja: "2 年生（誤差の幅）"
+      en: "2nd grade (margin of error)"
+  - name: B15003_007E
+    title:
+      ja: "3 年生"
+      en: "3rd grade"
+  - name: B15003_007M
+    title:
+      ja: "3 年生（誤差の幅）"
+      en: "3rd grade (margin of error)"
+  - name: B15003_008E
+    title:
+      ja: "4 年生"
+      en: "4th grade"
+  - name: B15003_008M
+    title:
+      ja: "4 年生（誤差の幅）"
+      en: "4th grade (margin of error)"
+  - name: B15003_009E
+    title:
+      ja: "5 年生"
+      en: "5th grade"
+  - name: B15003_009M
+    title:
+      ja: "5 年生（誤差の幅）"
+      en: "5th grade (margin of error)"
+  - name: B15003_010E
+    title:
+      ja: "6 年生"
+      en: "6th grade"
+  - name: B15003_010M
+    title:
+      ja: "6 年生（誤差の幅）"
+      en: "6th grade (margin of error)"
+  - name: B15003_011E
+    title:
+      ja: "7 年生"
+      en: "7th grade"
+  - name: B15003_011M
+    title:
+      ja: "7 年生（誤差の幅）"
+      en: "7th grade (margin of error)"
+  - name: B15003_012E
+    title:
+      ja: "8 年生"
+      en: "8th grade"
+  - name: B15003_012M
+    title:
+      ja: "8 年生（誤差の幅）"
+      en: "8th grade (margin of error)"
+  - name: B15003_013E
+    title:
+      ja: "9 年生"
+      en: "9th grade"
+  - name: B15003_013M
+    title:
+      ja: "9 年生（誤差の幅）"
+      en: "9th grade (margin of error)"
+  - name: B15003_014E
+    title:
+      ja: "10 年生"
+      en: "10th grade"
+  - name: B15003_014M
+    title:
+      ja: "10 年生（誤差の幅）"
+      en: "10th grade (margin of error)"
+  - name: B15003_015E
+    title:
+      ja: "11 年生"
+      en: "11th grade"
+  - name: B15003_015M
+    title:
+      ja: "11 年生（誤差の幅）"
+      en: "11th grade (margin of error)"
+  - name: B15003_016E
+    title:
+      ja: "12 年生（高校卒業資格なし）"
+      en: "12th grade, no diploma"
+  - name: B15003_016M
+    title:
+      ja: "12 年生（高校卒業資格なし）（誤差の幅）"
+      en: "12th grade, no diploma (margin of error)"
+  - name: B15003_017E
+    title:
+      ja: "高校卒業"
+      en: "Regular high school diploma"
+  - name: B15003_017M
+    title:
+      ja: "高校卒業（誤差の幅）"
+      en: "Regular high school diploma (margin of error)"
+  - name: B15003_018E
+    title:
+      ja: "高校卒業と同等の資格（GED など）"
+      en: "GED or alternative credential"
+  - name: B15003_018M
+    title:
+      ja: "高校卒業と同等の資格（GED など）（誤差の幅）"
+      en: "GED or alternative credential (margin of error)"
+  - name: B15003_019E
+    title:
+      ja: "大学中退・在学（1 年未満）"
+      en: "Some college, less than 1 year"
+  - name: B15003_019M
+    title:
+      ja: "大学中退・在学（1 年未満）（誤差の幅）"
+      en: "Some college, less than 1 year (margin of error)"
+  - name: B15003_020E
+    title:
+      ja: "大学中退・在学（1 年以上、学位なし）"
+      en: "Some college, 1 or more years, no degree"
+  - name: B15003_020M
+    title:
+      ja: "大学中退・在学（1 年以上、学位なし）（誤差の幅）"
+      en: "Some college, 1 or more years, no degree (margin of error)"
+  - name: B15003_021E
+    title:
+      ja: "準学士"
+      en: "Associate's degree"
+  - name: B15003_021M
+    title:
+      ja: "準学士（誤差の幅）"
+      en: "Associate's degree (margin of error)"
+  - name: B15003_022E
+    title:
+      ja: "学士"
+      en: "Bachelor's degree"
+  - name: B15003_022M
+    title:
+      ja: "学士（誤差の幅）"
+      en: "Bachelor's degree (margin of error)"
+  - name: B15003_023E
+    title:
+      ja: "修士"
+      en: "Master's degree"
+  - name: B15003_023M
+    title:
+      ja: "修士（誤差の幅）"
+      en: "Master's degree (margin of error)"
+  - name: B15003_024E
+    title:
+      ja: "専門職学位"
+      en: "Professional school degree"
+  - name: B15003_024M
+    title:
+      ja: "専門職学位（誤差の幅）"
+      en: "Professional school degree (margin of error)"
+  - name: B15003_025E
+    title:
+      ja: "博士"
+      en: "Doctorate degree"
+  - name: B15003_025M
+    title:
+      ja: "博士（誤差の幅）"
+      en: "Doctorate degree (margin of error)"
+  - name: source_url
+    title:
+      ja: "出典 URL"
+      en: "Source URL"
+    description:
+      ja: "配布元のファイル。1 つの表に 1 ファイルあり、| で区切られている"
+      en: "The source file, one per table, separated by |"

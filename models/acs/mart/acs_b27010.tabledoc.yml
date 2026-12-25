@@ -1,0 +1,611 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: "年齢別・健康保険の種類別の人口（B27010）"
+  en: "Types of Health Insurance Coverage by Age (B27010)"
+description:
+  ja: |-
+    米国の年齢別・健康保険の種類別の人口です。1 行が 1 地域です。対象は軍人と施設に入っている人を除く人口で、配布元の表 ID は B27010 です。
+    
+    - 列名は変数名のままです。末尾が E の列は推計値、M の列は 90% の信頼水準の誤差の幅です。推計値 ± 誤差の幅が信頼区間になります
+    - 2020〜2024 年の 5 年間に集めた標本による平均で、ある 1 年の値ではありません
+    - area_level で地域の種類を 1 つに絞ってから集計してください。全国から block group まで 8 種類の地域が同じ表に入っています
+    - 全国の値は 50 州とワシントン D.C. の合計で、プエルトリコを含みません。州と郡の行にはプエルトリコもあります
+    - ニューヨーク州サフォーク郡の tract 14 件と block group 39 件は、配布元のファイルに入っていません。この郡の値は郡の行を使ってください
+    - 推計値が NULL の地域は、標本が足りないなどで値が公表されていません。誤差の幅だけが NULL の地域は、誤差を計算できないか、人口推計に合わせて調整した値です
+    - 小さい地域ほど誤差が大きくなります。tract や block group を比べるときは誤差の幅も見てください
+  en: |-
+    Types of Health Insurance Coverage by Age. One row is one area. The universe is civilian noninstitutionalized population, and the source table ID is B27010.
+    
+    - Column names are the Census Bureau's variable names. Columns ending in E are estimates, and columns ending in M are margins of error at the 90 percent confidence level. The estimate plus or minus the margin of error gives the confidence interval
+    - Values are averages over the five years of samples collected from 2020 through 2024, not values for a single year
+    - Filter area_level to one kind of area before aggregating. The table holds eight kinds of areas, from the nation to block groups
+    - The nation is the total of the 50 states and the District of Columbia, without Puerto Rico. State and county rows include Puerto Rico
+    - The source files leave out 14 tracts and 39 block groups in Suffolk County, New York. Use the county row for that county
+    - A NULL estimate means that the value was not published, for example because the sample was too small. A NULL margin of error next to an estimate means that it could not be computed or that the estimate is controlled to the official population estimates
+    - Smaller areas have larger margins of error, so check them when you compare tracts or block groups
+primary_key: [geo_id]
+sources: [acs]
+columns:
+  - name: geo_id
+    title:
+      ja: 地域 ID
+      en: Geographic identifier
+    description:
+      ja: 配布元の GEO_ID。geography.areas の geo_id と同じ。例は 0500000US06037（ロサンゼルス郡）
+      en: The source's GEO_ID, the same as geo_id in geography.areas. An example is 0500000US06037 (Los Angeles County)
+  - name: area_level
+    title:
+      ja: 地域の種類
+      en: Kind of area
+    description:
+      ja: nation は全国、state は州、county は郡、place は市や町、metropolitan_area は都市圏、zip_code_area は郵便番号区域（ZCTA）、tract は約 4,000 人の区画、block_group は tract を分けた区画
+      en: One of nation, state, county, place (cities and towns), metropolitan_area (metropolitan and micropolitan areas), zip_code_area (ZIP Code Tabulation Areas), tract (about 4,000 people) and block_group (parts of a tract)
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: GEO_ID の US より後ろ。州は 2 桁、郡は 5 桁、tract は 11 桁、block group は 12 桁の FIPS コード、市や町は 7 桁、都市圏と郵便番号区域は 5 桁。全国は US
+      en: The part of GEO_ID after US. FIPS codes of 2 digits for states, 5 for counties, 11 for tracts and 12 for block groups, 7 digits for places, and 5 for metropolitan areas and ZIP Code Tabulation Areas. US for the nation
+  - name: area_name
+    title:
+      ja: 地域名（英語）
+      en: Area name
+  - name: state_code
+    title:
+      ja: 州コード
+      en: State code
+    description:
+      ja: 2 桁の FIPS コード。全国・都市圏・郵便番号区域は NULL
+      en: 2-digit FIPS code. NULL for the nation, metropolitan areas and ZIP Code Tabulation Areas
+  - name: county_code
+    title:
+      ja: 郡コード
+      en: County code
+    description:
+      ja: 州コードを含む 5 桁の FIPS コード。郡・tract・block group だけにある
+      en: 5-digit FIPS code including the state code. Only for counties, tracts and block groups
+  - name: period_start
+    title:
+      ja: 調査期間の始まり
+      en: Start of the survey period
+  - name: period_end
+    title:
+      ja: 調査期間の終わり
+      en: End of the survey period
+  - name: B27010_001E
+    title:
+      ja: "総数"
+      en: "Total"
+  - name: B27010_001M
+    title:
+      ja: "総数（誤差の幅）"
+      en: "Total (margin of error)"
+  - name: B27010_002E
+    title:
+      ja: "19 歳未満"
+      en: "Under 19 years"
+  - name: B27010_002M
+    title:
+      ja: "19 歳未満（誤差の幅）"
+      en: "Under 19 years (margin of error)"
+  - name: B27010_003E
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類"
+      en: "Under 19 years / With one type of health insurance coverage"
+  - name: B27010_003M
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類（誤差の幅）"
+      en: "Under 19 years / With one type of health insurance coverage (margin of error)"
+  - name: B27010_004E
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類 / 勤め先の保険のみ"
+      en: "Under 19 years / With one type of health insurance coverage / With employer-based health insurance only"
+  - name: B27010_004M
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類 / 勤め先の保険のみ（誤差の幅）"
+      en: "Under 19 years / With one type of health insurance coverage / With employer-based health insurance only (margin of error)"
+  - name: B27010_005E
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類 / 個人で買った保険のみ"
+      en: "Under 19 years / With one type of health insurance coverage / With direct-purchase health insurance only"
+  - name: B27010_005M
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類 / 個人で買った保険のみ（誤差の幅）"
+      en: "Under 19 years / With one type of health insurance coverage / With direct-purchase health insurance only (margin of error)"
+  - name: B27010_006E
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類 / メディケア（高齢者向けの公的保険）のみ"
+      en: "Under 19 years / With one type of health insurance coverage / With Medicare coverage only"
+  - name: B27010_006M
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類 / メディケア（高齢者向けの公的保険）のみ（誤差の幅）"
+      en: "Under 19 years / With one type of health insurance coverage / With Medicare coverage only (margin of error)"
+  - name: B27010_007E
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類 / メディケイドなど低所得者向けの公的保険のみ"
+      en: "Under 19 years / With one type of health insurance coverage / With Medicaid/means-tested public coverage only"
+  - name: B27010_007M
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類 / メディケイドなど低所得者向けの公的保険のみ（誤差の幅）"
+      en: "Under 19 years / With one type of health insurance coverage / With Medicaid/means-tested public coverage only (margin of error)"
+  - name: B27010_008E
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類 / 軍人向けの保険（TRICARE など）のみ"
+      en: "Under 19 years / With one type of health insurance coverage / With TRICARE/military health coverage only"
+  - name: B27010_008M
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類 / 軍人向けの保険（TRICARE など）のみ（誤差の幅）"
+      en: "Under 19 years / With one type of health insurance coverage / With TRICARE/military health coverage only (margin of error)"
+  - name: B27010_009E
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類 / 退役軍人向けの医療のみ"
+      en: "Under 19 years / With one type of health insurance coverage / With VA Health Care only"
+  - name: B27010_009M
+    title:
+      ja: "19 歳未満 / 健康保険が 1 種類 / 退役軍人向けの医療のみ（誤差の幅）"
+      en: "Under 19 years / With one type of health insurance coverage / With VA Health Care only (margin of error)"
+  - name: B27010_010E
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上"
+      en: "Under 19 years / With two or more types of health insurance coverage"
+  - name: B27010_010M
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上（誤差の幅）"
+      en: "Under 19 years / With two or more types of health insurance coverage (margin of error)"
+  - name: B27010_011E
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上 / 勤め先の保険と個人で買った保険"
+      en: "Under 19 years / With two or more types of health insurance coverage / With employer-based and direct-purchase coverage"
+  - name: B27010_011M
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上 / 勤め先の保険と個人で買った保険（誤差の幅）"
+      en: "Under 19 years / With two or more types of health insurance coverage / With employer-based and direct-purchase coverage (margin of error)"
+  - name: B27010_012E
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上 / 勤め先の保険とメディケア"
+      en: "Under 19 years / With two or more types of health insurance coverage / With employer-based and Medicare coverage"
+  - name: B27010_012M
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上 / 勤め先の保険とメディケア（誤差の幅）"
+      en: "Under 19 years / With two or more types of health insurance coverage / With employer-based and Medicare coverage (margin of error)"
+  - name: B27010_013E
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上 / メディケアと低所得者向けの公的保険"
+      en: "Under 19 years / With two or more types of health insurance coverage / With Medicare and Medicaid/means-tested public coverage"
+  - name: B27010_013M
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上 / メディケアと低所得者向けの公的保険（誤差の幅）"
+      en: "Under 19 years / With two or more types of health insurance coverage / With Medicare and Medicaid/means-tested public coverage (margin of error)"
+  - name: B27010_014E
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上 / 民間の保険だけのその他の組み合わせ"
+      en: "Under 19 years / With two or more types of health insurance coverage / Other private only combinations"
+  - name: B27010_014M
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上 / 民間の保険だけのその他の組み合わせ（誤差の幅）"
+      en: "Under 19 years / With two or more types of health insurance coverage / Other private only combinations (margin of error)"
+  - name: B27010_015E
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上 / 公的保険だけのその他の組み合わせ"
+      en: "Under 19 years / With two or more types of health insurance coverage / Other public only combinations"
+  - name: B27010_015M
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上 / 公的保険だけのその他の組み合わせ（誤差の幅）"
+      en: "Under 19 years / With two or more types of health insurance coverage / Other public only combinations (margin of error)"
+  - name: B27010_016E
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上 / その他の組み合わせ"
+      en: "Under 19 years / With two or more types of health insurance coverage / Other coverage combinations"
+  - name: B27010_016M
+    title:
+      ja: "19 歳未満 / 健康保険が 2 種類以上 / その他の組み合わせ（誤差の幅）"
+      en: "Under 19 years / With two or more types of health insurance coverage / Other coverage combinations (margin of error)"
+  - name: B27010_017E
+    title:
+      ja: "19 歳未満 / 健康保険なし"
+      en: "Under 19 years / No health insurance coverage"
+  - name: B27010_017M
+    title:
+      ja: "19 歳未満 / 健康保険なし（誤差の幅）"
+      en: "Under 19 years / No health insurance coverage (margin of error)"
+  - name: B27010_018E
+    title:
+      ja: "19〜34 歳"
+      en: "19 to 34 years"
+  - name: B27010_018M
+    title:
+      ja: "19〜34 歳（誤差の幅）"
+      en: "19 to 34 years (margin of error)"
+  - name: B27010_019E
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類"
+      en: "19 to 34 years / With one type of health insurance coverage"
+  - name: B27010_019M
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類（誤差の幅）"
+      en: "19 to 34 years / With one type of health insurance coverage (margin of error)"
+  - name: B27010_020E
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類 / 勤め先の保険のみ"
+      en: "19 to 34 years / With one type of health insurance coverage / With employer-based health insurance only"
+  - name: B27010_020M
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類 / 勤め先の保険のみ（誤差の幅）"
+      en: "19 to 34 years / With one type of health insurance coverage / With employer-based health insurance only (margin of error)"
+  - name: B27010_021E
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類 / 個人で買った保険のみ"
+      en: "19 to 34 years / With one type of health insurance coverage / With direct-purchase health insurance only"
+  - name: B27010_021M
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類 / 個人で買った保険のみ（誤差の幅）"
+      en: "19 to 34 years / With one type of health insurance coverage / With direct-purchase health insurance only (margin of error)"
+  - name: B27010_022E
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類 / メディケア（高齢者向けの公的保険）のみ"
+      en: "19 to 34 years / With one type of health insurance coverage / With Medicare coverage only"
+  - name: B27010_022M
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類 / メディケア（高齢者向けの公的保険）のみ（誤差の幅）"
+      en: "19 to 34 years / With one type of health insurance coverage / With Medicare coverage only (margin of error)"
+  - name: B27010_023E
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類 / メディケイドなど低所得者向けの公的保険のみ"
+      en: "19 to 34 years / With one type of health insurance coverage / With Medicaid/means-tested public coverage only"
+  - name: B27010_023M
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類 / メディケイドなど低所得者向けの公的保険のみ（誤差の幅）"
+      en: "19 to 34 years / With one type of health insurance coverage / With Medicaid/means-tested public coverage only (margin of error)"
+  - name: B27010_024E
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類 / 軍人向けの保険（TRICARE など）のみ"
+      en: "19 to 34 years / With one type of health insurance coverage / With TRICARE/military health coverage only"
+  - name: B27010_024M
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類 / 軍人向けの保険（TRICARE など）のみ（誤差の幅）"
+      en: "19 to 34 years / With one type of health insurance coverage / With TRICARE/military health coverage only (margin of error)"
+  - name: B27010_025E
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類 / 退役軍人向けの医療のみ"
+      en: "19 to 34 years / With one type of health insurance coverage / With VA Health Care only"
+  - name: B27010_025M
+    title:
+      ja: "19〜34 歳 / 健康保険が 1 種類 / 退役軍人向けの医療のみ（誤差の幅）"
+      en: "19 to 34 years / With one type of health insurance coverage / With VA Health Care only (margin of error)"
+  - name: B27010_026E
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上"
+      en: "19 to 34 years / With two or more types of health insurance coverage"
+  - name: B27010_026M
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上（誤差の幅）"
+      en: "19 to 34 years / With two or more types of health insurance coverage (margin of error)"
+  - name: B27010_027E
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上 / 勤め先の保険と個人で買った保険"
+      en: "19 to 34 years / With two or more types of health insurance coverage / With employer-based and direct-purchase coverage"
+  - name: B27010_027M
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上 / 勤め先の保険と個人で買った保険（誤差の幅）"
+      en: "19 to 34 years / With two or more types of health insurance coverage / With employer-based and direct-purchase coverage (margin of error)"
+  - name: B27010_028E
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上 / 勤め先の保険とメディケア"
+      en: "19 to 34 years / With two or more types of health insurance coverage / With employer-based and Medicare coverage"
+  - name: B27010_028M
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上 / 勤め先の保険とメディケア（誤差の幅）"
+      en: "19 to 34 years / With two or more types of health insurance coverage / With employer-based and Medicare coverage (margin of error)"
+  - name: B27010_029E
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上 / メディケアと低所得者向けの公的保険"
+      en: "19 to 34 years / With two or more types of health insurance coverage / With Medicare and Medicaid/means-tested public coverage"
+  - name: B27010_029M
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上 / メディケアと低所得者向けの公的保険（誤差の幅）"
+      en: "19 to 34 years / With two or more types of health insurance coverage / With Medicare and Medicaid/means-tested public coverage (margin of error)"
+  - name: B27010_030E
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上 / 民間の保険だけのその他の組み合わせ"
+      en: "19 to 34 years / With two or more types of health insurance coverage / Other private only combinations"
+  - name: B27010_030M
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上 / 民間の保険だけのその他の組み合わせ（誤差の幅）"
+      en: "19 to 34 years / With two or more types of health insurance coverage / Other private only combinations (margin of error)"
+  - name: B27010_031E
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上 / 公的保険だけのその他の組み合わせ"
+      en: "19 to 34 years / With two or more types of health insurance coverage / Other public only combinations"
+  - name: B27010_031M
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上 / 公的保険だけのその他の組み合わせ（誤差の幅）"
+      en: "19 to 34 years / With two or more types of health insurance coverage / Other public only combinations (margin of error)"
+  - name: B27010_032E
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上 / その他の組み合わせ"
+      en: "19 to 34 years / With two or more types of health insurance coverage / Other coverage combinations"
+  - name: B27010_032M
+    title:
+      ja: "19〜34 歳 / 健康保険が 2 種類以上 / その他の組み合わせ（誤差の幅）"
+      en: "19 to 34 years / With two or more types of health insurance coverage / Other coverage combinations (margin of error)"
+  - name: B27010_033E
+    title:
+      ja: "19〜34 歳 / 健康保険なし"
+      en: "19 to 34 years / No health insurance coverage"
+  - name: B27010_033M
+    title:
+      ja: "19〜34 歳 / 健康保険なし（誤差の幅）"
+      en: "19 to 34 years / No health insurance coverage (margin of error)"
+  - name: B27010_034E
+    title:
+      ja: "35〜64 歳"
+      en: "35 to 64 years"
+  - name: B27010_034M
+    title:
+      ja: "35〜64 歳（誤差の幅）"
+      en: "35 to 64 years (margin of error)"
+  - name: B27010_035E
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類"
+      en: "35 to 64 years / With one type of health insurance coverage"
+  - name: B27010_035M
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類（誤差の幅）"
+      en: "35 to 64 years / With one type of health insurance coverage (margin of error)"
+  - name: B27010_036E
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類 / 勤め先の保険のみ"
+      en: "35 to 64 years / With one type of health insurance coverage / With employer-based health insurance only"
+  - name: B27010_036M
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類 / 勤め先の保険のみ（誤差の幅）"
+      en: "35 to 64 years / With one type of health insurance coverage / With employer-based health insurance only (margin of error)"
+  - name: B27010_037E
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類 / 個人で買った保険のみ"
+      en: "35 to 64 years / With one type of health insurance coverage / With direct-purchase health insurance only"
+  - name: B27010_037M
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類 / 個人で買った保険のみ（誤差の幅）"
+      en: "35 to 64 years / With one type of health insurance coverage / With direct-purchase health insurance only (margin of error)"
+  - name: B27010_038E
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類 / メディケア（高齢者向けの公的保険）のみ"
+      en: "35 to 64 years / With one type of health insurance coverage / With Medicare coverage only"
+  - name: B27010_038M
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類 / メディケア（高齢者向けの公的保険）のみ（誤差の幅）"
+      en: "35 to 64 years / With one type of health insurance coverage / With Medicare coverage only (margin of error)"
+  - name: B27010_039E
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類 / メディケイドなど低所得者向けの公的保険のみ"
+      en: "35 to 64 years / With one type of health insurance coverage / With Medicaid/means-tested public coverage only"
+  - name: B27010_039M
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類 / メディケイドなど低所得者向けの公的保険のみ（誤差の幅）"
+      en: "35 to 64 years / With one type of health insurance coverage / With Medicaid/means-tested public coverage only (margin of error)"
+  - name: B27010_040E
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類 / 軍人向けの保険（TRICARE など）のみ"
+      en: "35 to 64 years / With one type of health insurance coverage / With TRICARE/military health coverage only"
+  - name: B27010_040M
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類 / 軍人向けの保険（TRICARE など）のみ（誤差の幅）"
+      en: "35 to 64 years / With one type of health insurance coverage / With TRICARE/military health coverage only (margin of error)"
+  - name: B27010_041E
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類 / 退役軍人向けの医療のみ"
+      en: "35 to 64 years / With one type of health insurance coverage / With VA Health Care only"
+  - name: B27010_041M
+    title:
+      ja: "35〜64 歳 / 健康保険が 1 種類 / 退役軍人向けの医療のみ（誤差の幅）"
+      en: "35 to 64 years / With one type of health insurance coverage / With VA Health Care only (margin of error)"
+  - name: B27010_042E
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上"
+      en: "35 to 64 years / With two or more types of health insurance coverage"
+  - name: B27010_042M
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上（誤差の幅）"
+      en: "35 to 64 years / With two or more types of health insurance coverage (margin of error)"
+  - name: B27010_043E
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / 勤め先の保険と個人で買った保険"
+      en: "35 to 64 years / With two or more types of health insurance coverage / With employer-based and direct-purchase coverage"
+  - name: B27010_043M
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / 勤め先の保険と個人で買った保険（誤差の幅）"
+      en: "35 to 64 years / With two or more types of health insurance coverage / With employer-based and direct-purchase coverage (margin of error)"
+  - name: B27010_044E
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / 勤め先の保険とメディケア"
+      en: "35 to 64 years / With two or more types of health insurance coverage / With employer-based and Medicare coverage"
+  - name: B27010_044M
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / 勤め先の保険とメディケア（誤差の幅）"
+      en: "35 to 64 years / With two or more types of health insurance coverage / With employer-based and Medicare coverage (margin of error)"
+  - name: B27010_045E
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / 個人で買った保険とメディケア"
+      en: "35 to 64 years / With two or more types of health insurance coverage / With direct-purchase and Medicare coverage"
+  - name: B27010_045M
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / 個人で買った保険とメディケア（誤差の幅）"
+      en: "35 to 64 years / With two or more types of health insurance coverage / With direct-purchase and Medicare coverage (margin of error)"
+  - name: B27010_046E
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / メディケアと低所得者向けの公的保険"
+      en: "35 to 64 years / With two or more types of health insurance coverage / With Medicare and Medicaid/means-tested public coverage"
+  - name: B27010_046M
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / メディケアと低所得者向けの公的保険（誤差の幅）"
+      en: "35 to 64 years / With two or more types of health insurance coverage / With Medicare and Medicaid/means-tested public coverage (margin of error)"
+  - name: B27010_047E
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / 民間の保険だけのその他の組み合わせ"
+      en: "35 to 64 years / With two or more types of health insurance coverage / Other private only combinations"
+  - name: B27010_047M
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / 民間の保険だけのその他の組み合わせ（誤差の幅）"
+      en: "35 to 64 years / With two or more types of health insurance coverage / Other private only combinations (margin of error)"
+  - name: B27010_048E
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / 公的保険だけのその他の組み合わせ"
+      en: "35 to 64 years / With two or more types of health insurance coverage / Other public only combinations"
+  - name: B27010_048M
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / 公的保険だけのその他の組み合わせ（誤差の幅）"
+      en: "35 to 64 years / With two or more types of health insurance coverage / Other public only combinations (margin of error)"
+  - name: B27010_049E
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / その他の組み合わせ"
+      en: "35 to 64 years / With two or more types of health insurance coverage / Other coverage combinations"
+  - name: B27010_049M
+    title:
+      ja: "35〜64 歳 / 健康保険が 2 種類以上 / その他の組み合わせ（誤差の幅）"
+      en: "35 to 64 years / With two or more types of health insurance coverage / Other coverage combinations (margin of error)"
+  - name: B27010_050E
+    title:
+      ja: "35〜64 歳 / 健康保険なし"
+      en: "35 to 64 years / No health insurance coverage"
+  - name: B27010_050M
+    title:
+      ja: "35〜64 歳 / 健康保険なし（誤差の幅）"
+      en: "35 to 64 years / No health insurance coverage (margin of error)"
+  - name: B27010_051E
+    title:
+      ja: "65 歳以上"
+      en: "65 years and over"
+  - name: B27010_051M
+    title:
+      ja: "65 歳以上（誤差の幅）"
+      en: "65 years and over (margin of error)"
+  - name: B27010_052E
+    title:
+      ja: "65 歳以上 / 健康保険が 1 種類"
+      en: "65 years and over / With one type of health insurance coverage"
+  - name: B27010_052M
+    title:
+      ja: "65 歳以上 / 健康保険が 1 種類（誤差の幅）"
+      en: "65 years and over / With one type of health insurance coverage (margin of error)"
+  - name: B27010_053E
+    title:
+      ja: "65 歳以上 / 健康保険が 1 種類 / 勤め先の保険のみ"
+      en: "65 years and over / With one type of health insurance coverage / With employer-based health insurance only"
+  - name: B27010_053M
+    title:
+      ja: "65 歳以上 / 健康保険が 1 種類 / 勤め先の保険のみ（誤差の幅）"
+      en: "65 years and over / With one type of health insurance coverage / With employer-based health insurance only (margin of error)"
+  - name: B27010_054E
+    title:
+      ja: "65 歳以上 / 健康保険が 1 種類 / 個人で買った保険のみ"
+      en: "65 years and over / With one type of health insurance coverage / With direct-purchase health insurance only"
+  - name: B27010_054M
+    title:
+      ja: "65 歳以上 / 健康保険が 1 種類 / 個人で買った保険のみ（誤差の幅）"
+      en: "65 years and over / With one type of health insurance coverage / With direct-purchase health insurance only (margin of error)"
+  - name: B27010_055E
+    title:
+      ja: "65 歳以上 / 健康保険が 1 種類 / メディケア（高齢者向けの公的保険）のみ"
+      en: "65 years and over / With one type of health insurance coverage / With Medicare coverage only"
+  - name: B27010_055M
+    title:
+      ja: "65 歳以上 / 健康保険が 1 種類 / メディケア（高齢者向けの公的保険）のみ（誤差の幅）"
+      en: "65 years and over / With one type of health insurance coverage / With Medicare coverage only (margin of error)"
+  - name: B27010_056E
+    title:
+      ja: "65 歳以上 / 健康保険が 1 種類 / 軍人向けの保険（TRICARE など）のみ"
+      en: "65 years and over / With one type of health insurance coverage / With TRICARE/military health coverage only"
+  - name: B27010_056M
+    title:
+      ja: "65 歳以上 / 健康保険が 1 種類 / 軍人向けの保険（TRICARE など）のみ（誤差の幅）"
+      en: "65 years and over / With one type of health insurance coverage / With TRICARE/military health coverage only (margin of error)"
+  - name: B27010_057E
+    title:
+      ja: "65 歳以上 / 健康保険が 1 種類 / 退役軍人向けの医療のみ"
+      en: "65 years and over / With one type of health insurance coverage / With VA Health Care only"
+  - name: B27010_057M
+    title:
+      ja: "65 歳以上 / 健康保険が 1 種類 / 退役軍人向けの医療のみ（誤差の幅）"
+      en: "65 years and over / With one type of health insurance coverage / With VA Health Care only (margin of error)"
+  - name: B27010_058E
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上"
+      en: "65 years and over / With two or more types of health insurance coverage"
+  - name: B27010_058M
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上（誤差の幅）"
+      en: "65 years and over / With two or more types of health insurance coverage (margin of error)"
+  - name: B27010_059E
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / 勤め先の保険と個人で買った保険"
+      en: "65 years and over / With two or more types of health insurance coverage / With employer-based and direct-purchase coverage"
+  - name: B27010_059M
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / 勤め先の保険と個人で買った保険（誤差の幅）"
+      en: "65 years and over / With two or more types of health insurance coverage / With employer-based and direct-purchase coverage (margin of error)"
+  - name: B27010_060E
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / 勤め先の保険とメディケア"
+      en: "65 years and over / With two or more types of health insurance coverage / With employer-based and Medicare coverage"
+  - name: B27010_060M
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / 勤め先の保険とメディケア（誤差の幅）"
+      en: "65 years and over / With two or more types of health insurance coverage / With employer-based and Medicare coverage (margin of error)"
+  - name: B27010_061E
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / 個人で買った保険とメディケア"
+      en: "65 years and over / With two or more types of health insurance coverage / With direct-purchase and Medicare coverage"
+  - name: B27010_061M
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / 個人で買った保険とメディケア（誤差の幅）"
+      en: "65 years and over / With two or more types of health insurance coverage / With direct-purchase and Medicare coverage (margin of error)"
+  - name: B27010_062E
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / メディケアと低所得者向けの公的保険"
+      en: "65 years and over / With two or more types of health insurance coverage / With Medicare and Medicaid/means-tested public coverage"
+  - name: B27010_062M
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / メディケアと低所得者向けの公的保険（誤差の幅）"
+      en: "65 years and over / With two or more types of health insurance coverage / With Medicare and Medicaid/means-tested public coverage (margin of error)"
+  - name: B27010_063E
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / 民間の保険だけのその他の組み合わせ"
+      en: "65 years and over / With two or more types of health insurance coverage / Other private only combinations"
+  - name: B27010_063M
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / 民間の保険だけのその他の組み合わせ（誤差の幅）"
+      en: "65 years and over / With two or more types of health insurance coverage / Other private only combinations (margin of error)"
+  - name: B27010_064E
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / 公的保険だけのその他の組み合わせ"
+      en: "65 years and over / With two or more types of health insurance coverage / Other public only combinations"
+  - name: B27010_064M
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / 公的保険だけのその他の組み合わせ（誤差の幅）"
+      en: "65 years and over / With two or more types of health insurance coverage / Other public only combinations (margin of error)"
+  - name: B27010_065E
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / その他の組み合わせ"
+      en: "65 years and over / With two or more types of health insurance coverage / Other coverage combinations"
+  - name: B27010_065M
+    title:
+      ja: "65 歳以上 / 健康保険が 2 種類以上 / その他の組み合わせ（誤差の幅）"
+      en: "65 years and over / With two or more types of health insurance coverage / Other coverage combinations (margin of error)"
+  - name: B27010_066E
+    title:
+      ja: "65 歳以上 / 健康保険なし"
+      en: "65 years and over / No health insurance coverage"
+  - name: B27010_066M
+    title:
+      ja: "65 歳以上 / 健康保険なし（誤差の幅）"
+      en: "65 years and over / No health insurance coverage (margin of error)"
+  - name: source_url
+    title:
+      ja: "出典 URL"
+      en: "Source URL"
+    description:
+      ja: "配布元のファイル。1 つの表に 1 ファイルあり、| で区切られている"
+      en: "The source file, one per table, separated by |"

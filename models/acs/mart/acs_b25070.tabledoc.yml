@@ -1,0 +1,171 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: "所得に占める家賃の割合別の借家世帯数（B25070）"
+  en: "Gross Rent as a Percentage of Household Income in the Past 12 Months (B25070)"
+description:
+  ja: |-
+    米国の所得に占める家賃の割合別の借家世帯数です。1 行が 1 地域です。対象は借家に住む世帯で、配布元の表 ID は B25070 です。
+    
+    - 列名は変数名のままです。末尾が E の列は推計値、M の列は 90% の信頼水準の誤差の幅です。推計値 ± 誤差の幅が信頼区間になります
+    - 2020〜2024 年の 5 年間に集めた標本による平均で、ある 1 年の値ではありません
+    - area_level で地域の種類を 1 つに絞ってから集計してください。全国から block group まで 8 種類の地域が同じ表に入っています
+    - 全国の値は 50 州とワシントン D.C. の合計で、プエルトリコを含みません。州と郡の行にはプエルトリコもあります
+    - ニューヨーク州サフォーク郡の tract 14 件と block group 39 件は、配布元のファイルに入っていません。この郡の値は郡の行を使ってください
+    - 推計値が NULL の地域は、標本が足りないなどで値が公表されていません。誤差の幅だけが NULL の地域は、誤差を計算できないか、人口推計に合わせて調整した値です
+    - 小さい地域ほど誤差が大きくなります。tract や block group を比べるときは誤差の幅も見てください
+  en: |-
+    Gross Rent as a Percentage of Household Income in the Past 12 Months. One row is one area. The universe is renter-occupied housing units, and the source table ID is B25070.
+    
+    - Column names are the Census Bureau's variable names. Columns ending in E are estimates, and columns ending in M are margins of error at the 90 percent confidence level. The estimate plus or minus the margin of error gives the confidence interval
+    - Values are averages over the five years of samples collected from 2020 through 2024, not values for a single year
+    - Filter area_level to one kind of area before aggregating. The table holds eight kinds of areas, from the nation to block groups
+    - The nation is the total of the 50 states and the District of Columbia, without Puerto Rico. State and county rows include Puerto Rico
+    - The source files leave out 14 tracts and 39 block groups in Suffolk County, New York. Use the county row for that county
+    - A NULL estimate means that the value was not published, for example because the sample was too small. A NULL margin of error next to an estimate means that it could not be computed or that the estimate is controlled to the official population estimates
+    - Smaller areas have larger margins of error, so check them when you compare tracts or block groups
+primary_key: [geo_id]
+sources: [acs]
+columns:
+  - name: geo_id
+    title:
+      ja: 地域 ID
+      en: Geographic identifier
+    description:
+      ja: 配布元の GEO_ID。geography.areas の geo_id と同じ。例は 0500000US06037（ロサンゼルス郡）
+      en: The source's GEO_ID, the same as geo_id in geography.areas. An example is 0500000US06037 (Los Angeles County)
+  - name: area_level
+    title:
+      ja: 地域の種類
+      en: Kind of area
+    description:
+      ja: nation は全国、state は州、county は郡、place は市や町、metropolitan_area は都市圏、zip_code_area は郵便番号区域（ZCTA）、tract は約 4,000 人の区画、block_group は tract を分けた区画
+      en: One of nation, state, county, place (cities and towns), metropolitan_area (metropolitan and micropolitan areas), zip_code_area (ZIP Code Tabulation Areas), tract (about 4,000 people) and block_group (parts of a tract)
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: GEO_ID の US より後ろ。州は 2 桁、郡は 5 桁、tract は 11 桁、block group は 12 桁の FIPS コード、市や町は 7 桁、都市圏と郵便番号区域は 5 桁。全国は US
+      en: The part of GEO_ID after US. FIPS codes of 2 digits for states, 5 for counties, 11 for tracts and 12 for block groups, 7 digits for places, and 5 for metropolitan areas and ZIP Code Tabulation Areas. US for the nation
+  - name: area_name
+    title:
+      ja: 地域名（英語）
+      en: Area name
+  - name: state_code
+    title:
+      ja: 州コード
+      en: State code
+    description:
+      ja: 2 桁の FIPS コード。全国・都市圏・郵便番号区域は NULL
+      en: 2-digit FIPS code. NULL for the nation, metropolitan areas and ZIP Code Tabulation Areas
+  - name: county_code
+    title:
+      ja: 郡コード
+      en: County code
+    description:
+      ja: 州コードを含む 5 桁の FIPS コード。郡・tract・block group だけにある
+      en: 5-digit FIPS code including the state code. Only for counties, tracts and block groups
+  - name: period_start
+    title:
+      ja: 調査期間の始まり
+      en: Start of the survey period
+  - name: period_end
+    title:
+      ja: 調査期間の終わり
+      en: End of the survey period
+  - name: B25070_001E
+    title:
+      ja: "総数"
+      en: "Total"
+  - name: B25070_001M
+    title:
+      ja: "総数（誤差の幅）"
+      en: "Total (margin of error)"
+  - name: B25070_002E
+    title:
+      ja: "10.0% 未満"
+      en: "Less than 10.0 percent"
+  - name: B25070_002M
+    title:
+      ja: "10.0% 未満（誤差の幅）"
+      en: "Less than 10.0 percent (margin of error)"
+  - name: B25070_003E
+    title:
+      ja: "10.0〜14.9%"
+      en: "10.0 to 14.9 percent"
+  - name: B25070_003M
+    title:
+      ja: "10.0〜14.9%（誤差の幅）"
+      en: "10.0 to 14.9 percent (margin of error)"
+  - name: B25070_004E
+    title:
+      ja: "15.0〜19.9%"
+      en: "15.0 to 19.9 percent"
+  - name: B25070_004M
+    title:
+      ja: "15.0〜19.9%（誤差の幅）"
+      en: "15.0 to 19.9 percent (margin of error)"
+  - name: B25070_005E
+    title:
+      ja: "20.0〜24.9%"
+      en: "20.0 to 24.9 percent"
+  - name: B25070_005M
+    title:
+      ja: "20.0〜24.9%（誤差の幅）"
+      en: "20.0 to 24.9 percent (margin of error)"
+  - name: B25070_006E
+    title:
+      ja: "25.0〜29.9%"
+      en: "25.0 to 29.9 percent"
+  - name: B25070_006M
+    title:
+      ja: "25.0〜29.9%（誤差の幅）"
+      en: "25.0 to 29.9 percent (margin of error)"
+  - name: B25070_007E
+    title:
+      ja: "30.0〜34.9%"
+      en: "30.0 to 34.9 percent"
+  - name: B25070_007M
+    title:
+      ja: "30.0〜34.9%（誤差の幅）"
+      en: "30.0 to 34.9 percent (margin of error)"
+  - name: B25070_008E
+    title:
+      ja: "35.0〜39.9%"
+      en: "35.0 to 39.9 percent"
+  - name: B25070_008M
+    title:
+      ja: "35.0〜39.9%（誤差の幅）"
+      en: "35.0 to 39.9 percent (margin of error)"
+  - name: B25070_009E
+    title:
+      ja: "40.0〜49.9%"
+      en: "40.0 to 49.9 percent"
+  - name: B25070_009M
+    title:
+      ja: "40.0〜49.9%（誤差の幅）"
+      en: "40.0 to 49.9 percent (margin of error)"
+  - name: B25070_010E
+    title:
+      ja: "50.0% 以上"
+      en: "50.0 percent or more"
+  - name: B25070_010M
+    title:
+      ja: "50.0% 以上（誤差の幅）"
+      en: "50.0 percent or more (margin of error)"
+  - name: B25070_011E
+    title:
+      ja: "計算できない"
+      en: "Not computed"
+  - name: B25070_011M
+    title:
+      ja: "計算できない（誤差の幅）"
+      en: "Not computed (margin of error)"
+  - name: source_url
+    title:
+      ja: "出典 URL"
+      en: "Source URL"
+    description:
+      ja: "配布元のファイル。1 つの表に 1 ファイルあり、| で区切られている"
+      en: "The source file, one per table, separated by |"
