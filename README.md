@@ -71,3 +71,7 @@ LIMIT 10;
 - 米国政府の著作物なので著作権はなく、自由に使えます。国勢調査局は、出典として同局を示すよう求めています（[TIGER/Line® Shapefiles 2024 Technical Documentation](https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2024/TGRSHP2024_TechDoc.pdf) 1.2）
 - 推計値と誤差の幅は公表された数値のままです。値が無いことを表す負の数を NULL に直し、地域の種類とコードの列を加えています。仕事の数は、census block ごとに公表された値を地域ごとに合計しています
 - TIGER/Line® は米国国勢調査局の登録商標です。このデータセットは同局が作成・承認したものではありません
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
