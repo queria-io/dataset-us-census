@@ -5,7 +5,7 @@ title:
   en: U.S. Census Bureau American Community Survey, LODES jobs data and boundaries
 description:
   ja: |-
-    米国の地域ごとの人口・所得・住宅・学歴・通勤の統計と、仕事の数、地域の境界です。アメリカン・コミュニティ・サーベイ（ACS）の 5 年推計（2020〜2024 年）の主要な 26 表と、職場と住まいの場所ごとの仕事の数（LODES）を、州・郡・市や町・tract などの地域ごとに持ちます。
+    米国の地域ごとの人口・所得・住宅・学歴・通勤の統計と、仕事の数、地域の境界です。アメリカン・コミュニティ・サーベイ（ACS）の 5 年推計（2020〜2024 年）の主要な 26 表と、職場と住まいの場所ごとの仕事の数（LODES）を、州・郡・tract などの地域ごとに持ちます。
 
     出典は米国国勢調査局（U.S. Census Bureau）です。推計値と誤差の幅は公表された数値のままで、値が無いことを表す負の数を NULL に直し、地域の種類とコードの列を加えています。仕事の数は、同局の LEHD Origin-Destination Employment Statistics（LODES 8）を地域ごとに合計したものです。境界は同局の Cartographic Boundary Files です。
 
