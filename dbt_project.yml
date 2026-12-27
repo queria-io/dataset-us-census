@@ -33,3 +33,8 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+    employment:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

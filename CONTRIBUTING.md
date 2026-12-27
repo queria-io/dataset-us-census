@@ -10,7 +10,7 @@ uv run dbt build --profiles-dir ci   # 公開しないビルド
 scripts/build.sh                     # ビルドして Queria に公開する
 ```
 
-取得するファイルは合わせて約 1.9 GB です。
+取得するファイルは合わせて約 3 GB です。このうち約 1.1 GB は LODES の州ごとのファイルです。
 
 ## 表を足す
 
@@ -23,3 +23,7 @@ scripts/build.sh                     # ビルドして Queria に公開する
 ## 次の年の推計に替える
 
 5 年推計は年に 1 回公表されます。`pipelines/census.py` の `YEAR` のほか、モデルとマクロに書いた期間と URL、`tools/labels_ja.py` のドルの基準年と上限・下限の値、説明の年を直し、生成し直します。サフォーク郡の欠けが直っていれば、`tests/total_population_adds_up.sql` の除外と説明の注意書きも消します。
+
+## 次の年の LODES に替える
+
+LODES は年に 1 回、おもに秋から冬に公表されます。`pipelines/lodes.py` の `YEAR` と、新しい年がまだ無い州を書く `LAST_YEARS` を直します。`tests/commuting_flows_match_jobs.sql` の除外する州と、README・`tabledoc.yml`・`models/employment/mart/` の説明に書いた年も直します。

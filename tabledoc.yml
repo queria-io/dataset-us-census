@@ -1,19 +1,19 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: us_census
 title:
-  ja: 米国国勢調査局の地域統計（ACS）と境界
-  en: U.S. Census Bureau American Community Survey and boundaries
+  ja: 米国国勢調査局の地域統計（ACS・LODES）と境界
+  en: U.S. Census Bureau American Community Survey, LODES jobs data and boundaries
 description:
   ja: |-
-    米国国勢調査局（U.S. Census Bureau）が公表する、米国の地域ごとの人口・所得・住宅・学歴・通勤などの統計と、地域の境界です。アメリカン・コミュニティ・サーベイ（ACS）の 5 年推計（2020〜2024 年）の主要な 26 表を、全国・州・郡・市や町・都市圏・郵便番号区域・tract・block group ごとに持ちます。
+    米国の地域ごとの人口・所得・住宅・学歴・通勤の統計と、仕事の数、地域の境界です。アメリカン・コミュニティ・サーベイ（ACS）の 5 年推計（2020〜2024 年）の主要な 26 表と、職場と住まいの場所ごとの仕事の数（LODES）を、州・郡・市や町・tract などの地域ごとに持ちます。
 
-    出典は米国国勢調査局です。推計値と誤差の幅は公表された数値のままで、値が無いことを表す負の数を NULL に直し、地域の種類とコードの列を加えています。境界は同局の Cartographic Boundary Files です。
+    出典は米国国勢調査局（U.S. Census Bureau）です。推計値と誤差の幅は公表された数値のままで、値が無いことを表す負の数を NULL に直し、地域の種類とコードの列を加えています。仕事の数は、同局の LEHD Origin-Destination Employment Statistics（LODES 8）を地域ごとに合計したものです。境界は同局の Cartographic Boundary Files です。
 
     TIGER/Line® は米国国勢調査局の登録商標です。このデータセットは同局が作成・承認したものではありません。
   en: |-
-    Population, income, housing, education, commuting and other statistics for areas of the United States, with the boundaries of the areas, published by the U.S. Census Bureau. The dataset has 26 key tables from the American Community Survey (ACS) 5-year estimates for 2020–2024, for the nation, states, counties, places, metropolitan areas, ZIP Code Tabulation Areas, census tracts and block groups.
+    Population, income, housing, education, commuting and other statistics for areas of the United States, with the boundaries of the areas, published by the U.S. Census Bureau. The dataset has 26 key tables from the American Community Survey (ACS) 5-year estimates for 2020–2024, for the nation, states, counties, places, metropolitan areas, ZIP Code Tabulation Areas, census tracts and block groups. It also has the number of jobs by where people work and where they live, from the LEHD Origin-Destination Employment Statistics (LODES).
 
-    The source is the U.S. Census Bureau. Estimates and margins of error are the published values. Negative codes that stand for missing values are changed to NULL, and columns for the kind and code of each area are added. Boundaries come from the Cartographic Boundary Files.
+    The source is the U.S. Census Bureau. Estimates and margins of error are the published values. Negative codes that stand for missing values are changed to NULL, and columns for the kind and code of each area are added. Numbers of jobs are totals of LODES 8 census block data for each area. Boundaries come from the Cartographic Boundary Files.
 
     TIGER/Line® is a registered trademark of the U.S. Census Bureau. This dataset is not produced or endorsed by the Census Bureau.
 topics:
@@ -26,6 +26,8 @@ topics:
   - 家賃
   - 学歴
   - 通勤
+  - 雇用
+  - 産業
   - 貧困
   - 郡
   - 境界
@@ -38,12 +40,15 @@ synonyms:
   - アメリカン・コミュニティ・サーベイ
   - U.S. Census Bureau
   - 米国国勢調査局
+  - LODES
+  - LEHD
+  - OnTheMap
   - FIPS
   - ZCTA
 language: ja
 spatial_coverage: [US]
 temporal_coverage:
-  start: "2020-01-01"
+  start: "2016-04-01"
   end: "2024-12-31"
 
 licenses:
@@ -61,6 +66,9 @@ sources:
   - id: boundaries
     title: "U.S. Census Bureau: Cartographic Boundary Files, 2024 (ZCTA: 2020)"
     url: https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html
+  - id: lodes
+    title: "U.S. Census Bureau: LEHD Origin-Destination Employment Statistics (LODES) 8, 2024 (Alaska: 2016, Michigan: 2021)"
+    url: https://lehd.ces.census.gov/data/
 
 contributors:
   - id: census
@@ -78,3 +86,7 @@ schemas:
     title:
       ja: 地域コードと境界
       en: Area codes and boundaries
+  - name: employment
+    title:
+      ja: 職場と住まいの場所ごとの仕事の数（LODES）
+      en: Jobs by place of work and residence (LODES)

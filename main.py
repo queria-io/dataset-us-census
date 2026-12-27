@@ -1,7 +1,8 @@
 """米国国勢調査局（U.S. Census Bureau）のデータパイプライン。
 
 1. census: ACS 5 年推計の表・地域の一覧・項目の一覧と、境界のシェープファイルを取得して data/ に書く
-2. dbt: dbt ビルド
+2. lodes: 職場と住まいの場所ごとの仕事の数を州ごとのファイルで取得して data/ に書く
+3. dbt: dbt ビルド
 """
 
 import logging
@@ -9,7 +10,7 @@ from pathlib import Path
 
 from dbt.cli.main import dbtRunner
 
-from pipelines import census
+from pipelines import census, lodes
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -23,6 +24,7 @@ def dbt_build():
 
 def fetch():
     census.fetch_all(Path("data"))
+    lodes.fetch_all(Path("data"))
 
 
 def main():
