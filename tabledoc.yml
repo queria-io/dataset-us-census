@@ -17,23 +17,40 @@ description:
 
     TIGER/Line® is a registered trademark of the U.S. Census Bureau. This dataset is not produced or endorsed by the Census Bureau.
 topics:
-  - 米国
-  - アメリカ
-  - 人口
-  - 所得
-  - 世帯
-  - 住宅
-  - 家賃
-  - 学歴
-  - 通勤
-  - 雇用
-  - 産業
-  - 貧困
-  - 郡
-  - 境界
-  - United States
-  - demographics
-  - census tract
+  ja:
+    - 米国
+    - アメリカ
+    - 人口
+    - 所得
+    - 世帯
+    - 住宅
+    - 家賃
+    - 学歴
+    - 通勤
+    - 雇用
+    - 産業
+    - 貧困
+    - 郡
+    - 境界
+    - United States
+    - demographics
+    - census tract
+  en:
+    - United States
+    - population
+    - income
+    - households
+    - housing
+    - rent
+    - educational attainment
+    - commuting to work
+    - employment
+    - industry
+    - poverty
+    - counties
+    - boundaries
+    - demographics
+    - census tract
 synonyms:
   - American Community Survey
   - ACS
