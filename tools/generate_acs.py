@@ -1,4 +1,4 @@
-"""ACS の表ごとのモデル（raw・stg・mart）と列の説明（tabledoc）を作る。
+"""ACS の表ごとのモデル（raw・stg・mart）と列の説明（*.fdl.yml）を作る。
 
     uv run python -c "import main; main.fetch()"
     uv run python tools/generate_acs.py
@@ -78,7 +78,7 @@ SOURCE_COLUMN = "  - name: source_url\n" + bilingual("title", "出典 URL", "Sou
 )
 
 
-def tabledoc(table_id: str, rows: list[dict]) -> str:
+def description(table_id: str, rows: list[dict]) -> str:
     title_en, universe_en = rows[-1]["Title"], rows[-1]["Universe"]
     title_ja, universe_ja = TABLE_TITLES[table_id], UNIVERSES[universe_en]
     note_ja, note_en = NOTES.get(table_id, ("", ""))
@@ -86,7 +86,7 @@ def tabledoc(table_id: str, rows: list[dict]) -> str:
     en = f"{title_en}. One row is one area. The universe is {universe_en[0].lower() + universe_en[1:]}, and the source table ID is {table_id}.\n\n"
     ja += (f"- {note_ja}\n" if note_ja else "") + COMMON_JA
     en += (f"- {note_en}\n" if note_en else "") + COMMON_EN
-    out = "$schema: https://tabledoc.queria.io/schemas/table/v1.json\n"
+    out = f"$schema: https://fdl.queria.io/schemas/table/v1.json\ntable: acs.{table_id.lower()}\n"
     out += bilingual("title", f"{title_ja}（{table_id}）", f"{title_en} ({table_id})", 0)
     out += f"description:\n  ja: {block(ja)}\n  en: {block(en)}\n"
     out += "primary_key: [geo_id]\nsources: [acs]\ncolumns:\n" + AREA_COLUMNS
@@ -112,7 +112,7 @@ def main() -> None:
         write(f"models/acs/raw/raw_acs_{name}.sql", f"{HEADER}{{{{ acs_raw('{table_id}') }}}}\n")
         write(f"models/acs/stg/stg_acs_{name}.sql", f"{HEADER}{{{{ acs_stg('{table_id}', {count}, '{kind}') }}}}\n")
         write(f"models/acs/mart/acs_{name}.sql", f"{HEADER}{{{{ acs_mart('{table_id}', {count}) }}}}\n")
-        write(f"models/acs/mart/acs_{name}.tabledoc.yml", tabledoc(table_id, rows))
+        write(f"models/acs/mart/acs_{name}.fdl.yml", description(table_id, rows))
     names = ", ".join(f"'{t}'" for t in tables)
     write("macros/acs_tables.sql", f"{HEADER}{{% macro acs_tables() %}}{{{{ return([{names}]) }}}}{{% endmacro %}}\n")
 

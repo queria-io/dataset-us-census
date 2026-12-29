@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: employment
+title:
+  ja: 職場と住まいの場所ごとの仕事の数（LODES）
+  en: Jobs by place of work and residence (LODES)
