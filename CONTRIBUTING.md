@@ -26,4 +26,4 @@ scripts/build.sh                     # ビルドして Queria に公開する
 
 ## 次の年の LODES に替える
 
-LODES は年に 1 回、おもに秋から冬に公表されます。`pipelines/lodes.py` の `YEAR` と、新しい年がまだ無い州を書く `LAST_YEARS` を直します。`tests/commuting_flows_match_jobs.sql` の除外する州と、README・`tabledoc.yml`・`models/employment/mart/` の説明に書いた年も直します。
+LODES は年に 1 回、おもに秋から冬に公表されます。`pipelines/lodes.py` の `YEAR` と、新しい年がまだ無い州を書く `LAST_YEARS` を直します。`tests/commuting_flows_match_jobs.sql` の除外する州と、README・`datapackage.json`・`models/employment/mart/` の説明に書いた年も直します。
