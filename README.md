@@ -75,3 +75,22 @@ LIMIT 10;
 ## ライセンス
 
 このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
+
+## Gazetteer and ZIP Code Business Patterns
+
+The 2025 Gazetteer tables contain places, county subdivisions and ZIP Code
+Tabulation Areas (ZCTAs). Their internal points represent statistical areas.
+The 2023 ZIP Code Business Patterns table contains published city labels for
+postal codes. A matching five-digit code does not imply identical coverage,
+delivery service or a legal municipality.
+
+| Table | Source rows | Key within each vintage |
+| --- | ---: | --- |
+| `gazetteer.places` | 32,350 | GEOID |
+| `gazetteer.county_subdivisions` | 36,427 | GEOID |
+| `gazetteer.zctas` | 33,791 | GEOID |
+| `zbp.zip_codes` | 34,954 | postal_code |
+
+Source: U.S. Census Bureau. See `pipelines/references.json` for the archive
+URLs, checksums and snapshot dates. The tables retain the release provenance.
+Keep codes as strings to preserve leading zeros.

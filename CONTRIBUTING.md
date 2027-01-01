@@ -27,3 +27,13 @@ scripts/build.sh                     # ビルドして Queria に公開する
 ## 次の年の LODES に替える
 
 LODES は年に 1 回、おもに秋から冬に公表されます。`pipelines/lodes.py` の `YEAR` と、新しい年がまだ無い州を書く `LAST_YEARS` を直します。`tests/commuting_flows_match_jobs.sql` の除外する州と、README・`datapackage.json`・`models/employment/mart/` の説明に書いた年も直します。
+
+## Reference releases
+
+Run `python -c "from pathlib import Path; from pipelines.references import fetch_all; fetch_all(Path.cwd())"`
+to stage the Gazetteer and ZIP Code Business Patterns inputs separately.
+Set `CENSUS_REFERENCE_CACHE` to an offline directory of ZIPs named after the
+keys in `pipelines/references.json`. Source checksums, archive members and
+counts must agree. Review the snapshot dates, terms, metadata and tests
+when updating the release. Then run
+`dbt build --profiles-dir ci --select 'gazetteer_*' 'zbp_*'`.

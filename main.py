@@ -10,7 +10,7 @@ from pathlib import Path
 
 from dbt.cli.main import dbtRunner
 
-from pipelines import census, lodes
+from pipelines import census, lodes, references
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -23,6 +23,7 @@ def dbt_build():
 
 
 def fetch():
+    references.fetch_all(Path.cwd())
     census.fetch_all(Path("data"))
     lodes.fetch_all(Path("data"))
 

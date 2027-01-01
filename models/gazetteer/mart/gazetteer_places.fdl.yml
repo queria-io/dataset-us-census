@@ -1,0 +1,59 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: gazetteer.places
+title:
+  en: Places
+  ja: 市・町・国勢調査指定地域
+description:
+  en: 2025 Census Gazetteer internal points. They do not identify a building or entrance.
+    ZCTAs are statistical areas and may differ from delivery ZIPs.
+primary_key:
+- vintage
+- geoid
+sources:
+- gazetteer_places
+columns:
+- name: vintage
+  title:
+    en: Vintage
+- name: geoid
+  title:
+    en: Geoid
+- name: geoid_fq
+  title:
+    en: Geoid fq
+- name: state_code
+  title:
+    en: State code
+- name: ansi_code
+  title:
+    en: Ansi code
+- name: name
+  title:
+    en: Name
+- name: functional_status
+  title:
+    en: Functional status
+- name: legal_statistical_area
+  title:
+    en: Legal statistical area
+- name: land_m2
+  title:
+    en: Land m2
+- name: water_m2
+  title:
+    en: Water m2
+- name: latitude
+  title:
+    en: Latitude
+- name: longitude
+  title:
+    en: Longitude
+- name: source_url
+  title:
+    en: Source url
+- name: source_sha256
+  title:
+    en: Source sha256
+- name: retrieved_at
+  title:
+    en: Retrieved at
