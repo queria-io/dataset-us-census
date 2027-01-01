@@ -1,0 +1,80 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: tiger.addrfeat
+title:
+  ja: TIGER/Line®（道路区間）
+  en: TIGER/Line® — Road segments
+description:
+  ja: '番地範囲ファイルの1行に1区間。座標系はNAD83。同じTLIDが複数の行に出ることがあります。経路探索用ではありません。 出典 U.S. Census
+    Bureau TIGER/Line® ADDRFEAT 2026
+
+
+    2026年版の道路表は配布3,227郡相当のうち3,226郡相当を収録しています。モンタナ州ブレイン郡（GEOID 30005）は未収録です。この欠落は道路表だけに適用されます。座標はNAD83の経度・緯度です。名称や番地範囲の異なる同じ道路IDが複数行に現れます。'
+  en: 'One NAD83 line per ADDRFEAT record. Multiple records can share a TLID. No guarantee
+    of routability. TIGER/Line® is a registered trademark of the U.S. Census Bureau.
+    No Bureau endorsement. Source U.S. Census Bureau TIGER/Line® ADDRFEAT 2026
+
+
+    The 2026 address feature distribution covers 3,226 of 3,227 listed county files.
+    Blaine County, Montana (GEOID 30005) is missing. This exception applies to this
+    road table only. Coordinates are NAD83 longitude and latitude. Preserve duplicate
+    edge IDs when using different names or ranges.'
+primary_key:
+- county_code
+- source_record
+sources:
+- tiger
+columns:
+- name: county_code
+  title:
+    en: County code
+- name: source_record
+  title:
+    en: Source record
+- name: edge_id
+  title:
+    en: Edge id
+- name: linear_id
+  title:
+    en: Linear id
+- name: street_name
+  title:
+    en: Street name
+- name: road_class
+  title:
+    en: Road class
+- name: left_start
+  title:
+    en: Left start
+- name: left_end
+  title:
+    en: Left end
+- name: right_start
+  title:
+    en: Right start
+- name: right_end
+  title:
+    en: Right end
+- name: left_zip
+  title:
+    en: Left zip
+- name: right_zip
+  title:
+    en: Right zip
+- name: left_parity
+  title:
+    en: Left parity
+- name: right_parity
+  title:
+    en: Right parity
+- name: geometry
+  title:
+    en: Geometry
+- name: source_sha256
+  title:
+    en: Source sha256
+- name: source_url
+  title:
+    en: Source url
+- name: retrieved_at
+  title:
+    en: Retrieved at

@@ -1,0 +1,59 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: tiger.address_ranges
+title:
+  en: TIGER/Line numeric address ranges
+  ja: 道路の左右別の数値番地範囲
+description:
+  en: Numeric house number ranges for each side of a named, single-part TIGER/Line®
+    ADDRFEAT road. Coordinates use NAD83. Join to tiger.addrfeat by county_code and
+    source_record within the same release. An edge can carry multiple names or ranges.
+    Retain the original order of endpoints. Coverage follows the source, including
+    the missing Blaine County, Montana (30005) in the 2026 inventory.
+  ja: TIGER/Line® ADDRFEATの道路の左右別の番地範囲。道路名があり単一の線で両端が数字の側を収録。座標系はNAD83。同じ版の元表と郡コードと行番号で結合します。道路IDは一意ではありません。番地は道路の向きに沿って降順の場合もあります。2026年版ではモンタナ州ブレイン郡（30005）が未収録です。
+primary_key:
+- county_code
+- source_record
+- side
+sources:
+- tiger
+columns:
+- name: county_code
+  title:
+    en: County code
+- name: source_record
+  title:
+    en: Original ADDRFEAT record number
+    ja: 元のADDRFEATの行番号
+- name: edge_id
+  title:
+    en: Edge id
+- name: side
+  title:
+    en: Side
+- name: street_name
+  title:
+    en: Street name
+- name: postal_code
+  title:
+    en: Postal code
+- name: start_number
+  title:
+    en: Start number
+- name: end_number
+  title:
+    en: End number
+- name: parity
+  title:
+    en: Parity
+- name: geometry
+  title:
+    en: Geometry
+- name: source_sha256
+  title:
+    en: Source sha256
+- name: source_url
+  title:
+    en: Source url
+- name: retrieved_at
+  title:
+    en: Retrieved at

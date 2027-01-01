@@ -29,6 +29,8 @@ def fetch():
 
 
 def main():
+    from prepare_roads import validate
+    validate()
     fetch()
     dbt_build()
 

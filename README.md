@@ -94,3 +94,15 @@ delivery service or a legal municipality.
 Source: U.S. Census Bureau. See `pipelines/references.json` for the archive
 URLs, checksums and snapshot dates. The tables retain the release provenance.
 Keep codes as strings to preserve leading zeros.
+
+## Geographic coverage of tiger.addrfeat
+
+The 2026 address feature distribution covers 3,226 of 3,227 listed county files. Blaine County, Montana (GEOID 30005) is missing. The same exception applies to the derived road sides. Coordinates are NAD83 longitude and latitude. Preserve duplicate edge IDs when using different names or ranges.
+
+## Numeric ranges by road side
+
+`tiger.address_ranges` keeps the numeric sides of named single-part lines.
+Join to `tiger.addrfeat` by `county_code` and `source_record` within the
+same release. Add `side` to identify each range. An edge can have multiple
+names or ranges. Text endpoints preserve leading zeros and descending
+order. A range does not prove that a building exists at every number.

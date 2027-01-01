@@ -1,8 +1,8 @@
 # PR のビルド確認用。公開ストレージには書かず、手元の DuckDB ファイルに作る
 us_census:
-  target: default
+  target: local
   outputs:
-    default:
+    local:
       type: duckdb
       path: target/us_census.duckdb
       schema: main
