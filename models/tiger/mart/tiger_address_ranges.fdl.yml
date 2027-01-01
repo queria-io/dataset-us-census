@@ -8,8 +8,8 @@ description:
     ADDRFEAT road. Coordinates use NAD83. Join to tiger.addrfeat by county_code and
     source_record within the same release. An edge can carry multiple names or ranges.
     Retain the original order of endpoints. Coverage follows the source, including
-    the missing Blaine County, Montana (30005) in the 2026 draft.
-  ja: TIGER/Line® ADDRFEATの道路の左右別の番地範囲。道路名があり単一の線で両端が数字の側を収録。座標系はNAD83。同じ版の元表と郡コードと行番号で結合します。道路IDは一意ではありません。番地は道路の向きに沿って降順の場合もあります。2026年版の下書きではモンタナ州ブレイン郡（30005）が未収録です。
+    the missing Blaine County, Montana (30005) in the 2026 inventory.
+  ja: TIGER/Line® ADDRFEATの道路の左右別の番地範囲。道路名があり単一の線で両端が数字の側を収録。座標系はNAD83。同じ版の元表と郡コードと行番号で結合します。道路IDは一意ではありません。番地は道路の向きに沿って降順の場合もあります。2026年版ではモンタナ州ブレイン郡（30005）が未収録です。
 primary_key:
 - county_code
 - source_record
