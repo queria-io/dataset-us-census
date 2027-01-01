@@ -5,12 +5,13 @@
 ```bash
 git clone https://github.com/queria-io/dataset-shared.git shared  # 更新は git -C shared pull
 uv sync
+uv run python prepare_roads.py  # 全国の道路データを取得
 uv run python -c "import main; main.fetch()"
 uv run dbt build --profiles-dir ci   # 公開しないビルド
 scripts/build.sh                     # ビルドして Queria に公開する
 ```
 
-取得するファイルは合わせて約 3 GB です。このうち約 1.1 GB は LODES の州ごとのファイルです。
+取得するファイルは合わせて約 6 GB です。このうち約 1.1 GB は LODES の州ごとのファイルです。
 
 ## 表を足す
 
@@ -41,20 +42,18 @@ LODES は年に 1 回、おもに秋から冬に公表されます。`pipelines/
 
 ## TIGER address features
 
-Use a fresh checkout for CI. The CI-only synthetic feature cannot pass
-the release input gate. Production requires the reviewed road projection
-under data/tiger/ and the matching release.json at the repository root.
-The input producer must supply both before main.py runs. Verify the input
-with `uv run python -c "from validate_inputs import validate; validate()"`.
-The SHA-256 of the canonical JSON manifest pins county codes, row counts,
-byte counts and file digests. Review release.sha256 with each new vintage.
-Do not merge until the build environment supplies these inputs. A missing
-release must stop the build before the existing Census tables are touched.
+Run `uv run python prepare_roads.py` once in a fresh checkout before
+`main.py`. The shared sync workflow runs it before requesting the catalog
+token. The 3,226 ZIPs total 2.79 GB. Serial requests are spaced by at least
+one second, so allow over an hour. HTTP 403 and 429 stop the run.
+For an offline build, point `CENSUS_TIGER_CACHE` at a complete directory of
+`NNNNN.zip` files. Both paths verify the same Census ZIP digests before
+DuckDB opens them. The CI build checks a sample and uses synthetic roads
+for numeric side tests.
 
-The release prepare step consumes one uncompressed tar stream. Supply a
-reviewed public HTTPS URL in road-source.txt with the release commit.
-Do not merge without it. For an isolated run, pipe the private test tar
-into `uv run python prepare_roads.py --stdin` in a fresh checkout. The
-first member must be release.json. Remaining members must be regular
-data/tiger/NNNNN.parquet files, each exactly once. The consumer rejects
-unknown or repeated members, links, digest changes and incomplete archives.
+Review `tiger2026.csv` with every update. It pins county codes, record
+counts, SHA-256 digests and original retrieval timestamps. Review coverage,
+source terms, the URL template and totals together. Never silently skip a
+newly missing county. Run a fresh build after a change. Before dbt runs,
+`main.py` verifies the inventory and all staged Parquet hashes against
+`data/tiger.json`. Output Parquet encoding may vary across DuckDB releases.

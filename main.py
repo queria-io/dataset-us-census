@@ -29,7 +29,7 @@ def fetch():
 
 
 def main():
-    from validate_inputs import validate
+    from prepare_roads import validate
     validate()
     fetch()
     dbt_build()

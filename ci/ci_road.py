@@ -5,7 +5,7 @@ from pathlib import Path
 
 import duckdb
 
-if os.getenv("FDL_WORKING") or Path("release.json").exists():
+if os.getenv("FDL_WORKING") or Path("data/tiger.json").exists():
     raise SystemExit("Refusing to mix a test feature with catalog inputs")
 folder = Path("data/tiger")
 folder.mkdir(parents=True, exist_ok=False)

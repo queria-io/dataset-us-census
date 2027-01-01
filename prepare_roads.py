@@ -1,83 +1,147 @@
-"""Stage only the approved Census road release from a single tar stream."""
+"""Project pinned Census ZIPs into one Parquet file per county before dbt."""
 
+import csv
 import hashlib
 import json
-import shutil
-import sys
-import tarfile
+import os
+import re
 import tempfile
+import time
+from http.client import HTTPException
 from pathlib import Path
-from urllib.parse import urlsplit
-from urllib.request import urlopen
+from urllib.error import HTTPError
 
-from validate_inputs import validate
+import duckdb
+
+INVENTORY = Path(__file__).with_name("tiger2026.csv")
+BASE = "https://www2.census.gov/geo/tiger/TIGER2026/ADDRFEAT/"
 
 
-def stage(stream):
+def inventory():
+    with INVENTORY.open() as stream:
+        rows = list(csv.DictReader(stream))
+    parts = {row["county"]: row for row in rows}
+    if len(parts) != len(rows) or len(parts) != 3226 or "30005" in parts:
+        raise ValueError("Review TIGER county coverage")
+    if sum(int(row["rows"]) for row in rows) != 23313011:
+        raise ValueError("Review TIGER record count")
+    for code, row in parts.items():
+        if not re.fullmatch("[0-9]{5}", code) or not re.fullmatch(
+            "[0-9a-f]{64}", row["sha256"]
+        ):
+            raise ValueError("Invalid TIGER receipt")
+    return parts
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def project(db, source, dest, row):
+    code = row["county"]
+    if digest(source) != row["sha256"]:
+        raise ValueError(f"Review changed Census ZIP for {code}")
+    # Shapefile feature IDs start at zero. Keep the original one-based ordinal.
+    db.execute(
+        """
+        copy (
+            select ?::varchar as county_code, OGC_FID + 1 as source_record,
+                   TLID::varchar as edge_id, LINEARID as linear_id,
+                   FULLNAME as street_name, ROAD_MTFCC as road_class,
+                   LFROMHN as left_start, LTOHN as left_end,
+                   RFROMHN as right_start, RTOHN as right_end,
+                   ZIPL as left_zip, ZIPR as right_zip,
+                   PARITYL as left_parity, PARITYR as right_parity,
+                   st_aswkb(geom)::blob as geometry, ? as source_sha256,
+                   ? as source_url, ?::timestamptz as retrieved_at
+            from st_read(?)
+        ) to ? (format parquet, compression zstd)
+    """,
+        [
+            code,
+            row["sha256"],
+            BASE + f"tl_2026_{code}_addrfeat.zip",
+            row["retrieved_at"],
+            "/vsizip/" + str(source.resolve()),
+            str(dest),
+        ],
+    )
+    count = db.execute("select count(*) from read_parquet(?)", [str(dest)]).fetchone()[
+        0
+    ]
+    if count != int(row["rows"]):
+        raise ValueError(f"Unexpected record count for {code}")
+
+
+def validate():
+    manifest = json.loads(Path("data/tiger.json").read_text())
+    if manifest["inventory"] != digest(INVENTORY):
+        raise ValueError("Rebuild TIGER for the current inventory")
+    receipts = manifest["parts"]
+    paths = {p.stem: p for p in Path("data/tiger").glob("*.parquet")}
+    if paths.keys() != inventory().keys() or paths.keys() != receipts.keys():
+        raise ValueError("Incomplete or stale TIGER inputs")
+    for code, path in paths.items():
+        if receipts[code] != digest(path):
+            raise ValueError(f"Changed TIGER projection for {code}")
+
+
+def fetch_zip(code, source):
+    from shared.fetch import download
+
+    for delay in (1.05, 5, 20):
+        time.sleep(delay)
+        try:
+            download(
+                BASE + f"tl_2026_{code}_addrfeat.zip",
+                source,
+                user_agent="dataset-us-census",
+                timeout=120,
+                retries=0,
+            )
+            return
+        except (OSError, HTTPException) as error:
+            if delay == 20 or (isinstance(error, HTTPError) and error.code < 500):
+                raise
+
+
+def prepare():
     target = Path("data/tiger")
-    manifest = Path("release.json")
+    manifest = Path("data/tiger.json")
     if target.exists() or manifest.exists():
-        raise ValueError("Use an empty staging directory")
+        raise ValueError("Use a clean TIGER staging directory")
     target.parent.mkdir(exist_ok=True)
-    with (
-        tempfile.TemporaryDirectory(dir=target.parent) as tmp,
-        tarfile.open(fileobj=stream, mode="r|") as archive,
-    ):
-        record = archive.next()
-        if (
-            not record
-            or not record.isreg()
-            or record.name != manifest.name
-            or record.size > 2**20
-        ):
-            raise ValueError("Expected the road manifest first")
-        release = json.load(archive.extractfile(record))
-        data = json.dumps(release, sort_keys=True, separators=(",", ":")).encode()
-        if (
-            hashlib.sha256(data).hexdigest()
-            != Path("release.sha256").read_text().strip()
-        ):
-            raise ValueError("Unreviewed road release")
-        parts = release["parts"]
-        pending = {f"data/tiger/{code}.parquet": info for code, info in parts.items()}
-        if set(parts) != set(json.loads(Path("regions.json").read_text())):
-            raise ValueError("Unexpected county set")
+    cache = os.getenv("CENSUS_TIGER_CACHE")
+    receipts = {}
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp, duckdb.connect() as db:
+        if not db.execute(
+            "select installed from duckdb_extensions() where extension_name='spatial'"
+        ).fetchone()[0]:
+            db.execute("install spatial")
+        db.execute("load spatial; set threads=1")
         folder = Path(tmp) / "tiger"
         folder.mkdir()
-        while (entry := archive.next()) is not None:
-            spec = pending.pop(entry.name, None)
-            if not spec or not entry.isreg() or entry.size != spec["bytes"]:
-                raise ValueError("Unexpected road member")
-            dest = folder / Path(entry.name).name
-            with dest.open("xb") as out:
-                shutil.copyfileobj(archive.extractfile(entry), out)
-            with dest.open("rb") as f:
-                if hashlib.file_digest(f, "sha256").hexdigest() != spec["sha256"]:
-                    raise ValueError("Road checksum mismatch")
-        if pending:
-            raise ValueError("Incomplete road delivery")
-        staged = Path(tmp) / manifest.name
-        staged.write_bytes(data)
+        for i, (code, row) in enumerate(inventory().items(), 1):
+            if cache:
+                source = Path(cache) / f"{code}.zip"
+            else:
+                source = Path(tmp) / f"{code}.zip"
+                fetch_zip(code, source)
+            dest = folder / f"{code}.parquet"
+            project(db, source, dest, row)
+            receipts[code] = digest(dest)
+            if not cache:
+                source.unlink()
+            if i % 100 == 0:
+                print(f"Prepared {i} counties", flush=True)
         folder.rename(target)
-        staged.rename(manifest)
-    validate()
+        manifest.write_text(
+            json.dumps(
+                {"inventory": digest(INVENTORY), "parts": receipts}, sort_keys=True
+            )
+        )
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--stdin"]:
-        stage(sys.stdin.buffer)
-    else:
-        # The reviewed location is part of the release, never a credential.
-        url = Path("road-source.txt").read_text().strip()
-        parsed = urlsplit(url)
-        if (
-            parsed.scheme != "https"
-            or not parsed.hostname
-            or parsed.username
-            or parsed.query
-        ):
-            raise ValueError("Expected a public HTTPS release URL")
-        with urlopen(url, timeout=120) as stream:
-            if urlsplit(stream.url).scheme != "https":
-                raise ValueError("Insecure release URL")
-            stage(stream)
+    prepare()
