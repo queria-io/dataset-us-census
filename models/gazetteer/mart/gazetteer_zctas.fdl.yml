@@ -1,0 +1,44 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: gazetteer.zctas
+title:
+  en: ZIP Code Tabulation Areas
+  ja: 郵便番号集計区域
+description:
+  en: 2025 Census Gazetteer internal points. They do not identify a building or entrance.
+    ZCTAs are statistical areas and may differ from delivery ZIPs.
+primary_key:
+- vintage
+- geoid
+sources:
+- gazetteer_zctas
+columns:
+- name: vintage
+  title:
+    en: Vintage
+- name: geoid
+  title:
+    en: Geoid
+- name: geoid_fq
+  title:
+    en: Geoid fq
+- name: land_m2
+  title:
+    en: Land m2
+- name: water_m2
+  title:
+    en: Water m2
+- name: latitude
+  title:
+    en: Latitude
+- name: longitude
+  title:
+    en: Longitude
+- name: source_url
+  title:
+    en: Source url
+- name: source_sha256
+  title:
+    en: Source sha256
+- name: retrieved_at
+  title:
+    en: Retrieved at

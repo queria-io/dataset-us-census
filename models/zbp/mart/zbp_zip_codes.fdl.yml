@@ -1,0 +1,35 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: zbp.zip_codes
+title:
+  en: Statistical ZIP and city labels
+  ja: 統計上の郵便番号と都市名
+description:
+  en: 2023 ZIP Code Business Patterns city labels for statistical use. They do not
+    establish USPS delivery or municipal boundaries.
+primary_key:
+- vintage
+- postal_code
+sources:
+- zbp_zip_codes
+columns:
+- name: vintage
+  title:
+    en: Vintage
+- name: postal_code
+  title:
+    en: Postal code
+- name: state_code
+  title:
+    en: State code
+- name: city_name
+  title:
+    en: City name
+- name: source_url
+  title:
+    en: Source url
+- name: source_sha256
+  title:
+    en: Source sha256
+- name: retrieved_at
+  title:
+    en: Retrieved at
