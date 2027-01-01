@@ -21,6 +21,7 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: us_census
+      prepare: uv run python prepare_roads.py
       timeout_minutes: 60
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

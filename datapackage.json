@@ -5,8 +5,8 @@
     "en": "U.S. Census Bureau American Community Survey, LODES jobs data and boundaries"
   },
   "description": {
-    "ja": "米国の地域ごとの人口・所得・住宅・学歴・通勤の統計と、仕事の数、地域の境界です。アメリカン・コミュニティ・サーベイ（ACS）の 5 年推計（2020〜2024 年）の主要な 26 表と、職場と住まいの場所ごとの仕事の数（LODES）を、州・郡・tract などの地域ごとに持ちます。\n\n出典は米国国勢調査局（U.S. Census Bureau）です。推計値と誤差の幅は公表された数値のままで、値が無いことを表す負の数を NULL に直し、地域の種類とコードの列を加えています。仕事の数は、同局の LEHD Origin-Destination Employment Statistics（LODES 8）を地域ごとに合計したものです。境界は同局の Cartographic Boundary Files です。\n\nTIGER/Line® は米国国勢調査局の登録商標です。このデータセットは同局が作成・承認したものではありません。\n\n2025年の地名と代表点、2023年のZIP Code Business Patternsに収録された都市名も含みます。郵便番号集計区域は統計上の区域です。",
-    "en": "Population, income, housing, education, commuting and other statistics for areas of the United States, with the boundaries of the areas, published by the U.S. Census Bureau. The dataset has 26 key tables from the American Community Survey (ACS) 5-year estimates for 2020–2024, for the nation, states, counties, places, metropolitan areas, ZIP Code Tabulation Areas, census tracts and block groups. It also has the number of jobs by where people work and where they live, from the LEHD Origin-Destination Employment Statistics (LODES).\n\nThe source is the U.S. Census Bureau. Estimates and margins of error are the published values. Negative codes that stand for missing values are changed to NULL, and columns for the kind and code of each area are added. Numbers of jobs are totals of LODES 8 census block data for each area. Boundaries come from the Cartographic Boundary Files.\n\nTIGER/Line® is a registered trademark of the U.S. Census Bureau. This dataset is not produced or endorsed by the Census Bureau.\n\nIncludes the 2025 Gazetteer internal points and 2023 ZIP Code Business Patterns city labels. ZIP Code Tabulation Areas are statistical areas."
+    "ja": "米国の地域ごとの人口・所得・住宅・学歴・通勤の統計と、仕事の数、地域の境界です。アメリカン・コミュニティ・サーベイ（ACS）の 5 年推計（2020〜2024 年）の主要な 26 表と、職場と住まいの場所ごとの仕事の数（LODES）を、州・郡・tract などの地域ごとに持ちます。\n\n出典は米国国勢調査局（U.S. Census Bureau）です。推計値と誤差の幅は公表された数値のままで、値が無いことを表す負の数を NULL に直し、地域の種類とコードの列を加えています。仕事の数は、同局の LEHD Origin-Destination Employment Statistics（LODES 8）を地域ごとに合計したものです。境界は同局の Cartographic Boundary Files です。\n\nTIGER/Line® は米国国勢調査局の登録商標です。このデータセットは同局が作成・承認したものではありません。\n\n2025年の地名と代表点、2023年のZIP Code Business Patternsに収録された都市名も含みます。郵便番号集計区域は統計上の区域です。 2026年の道路と左右別の番地範囲はモンタナ州ブレイン郡（30005）を除きます。",
+    "en": "Population, income, housing, education, commuting and other statistics for areas of the United States, with the boundaries of the areas, published by the U.S. Census Bureau. The dataset has 26 key tables from the American Community Survey (ACS) 5-year estimates for 2020–2024, for the nation, states, counties, places, metropolitan areas, ZIP Code Tabulation Areas, census tracts and block groups. It also has the number of jobs by where people work and where they live, from the LEHD Origin-Destination Employment Statistics (LODES).\n\nThe source is the U.S. Census Bureau. Estimates and margins of error are the published values. Negative codes that stand for missing values are changed to NULL, and columns for the kind and code of each area are added. Numbers of jobs are totals of LODES 8 census block data for each area. Boundaries come from the Cartographic Boundary Files.\n\nTIGER/Line® is a registered trademark of the U.S. Census Bureau. This dataset is not produced or endorsed by the Census Bureau.\n\nIncludes the 2025 Gazetteer internal points and 2023 ZIP Code Business Patterns city labels. ZIP Code Tabulation Areas are statistical areas. The 2026 road features and side ranges exclude Blaine County, Montana (30005)."
   },
   "topics": {
     "ja": [
@@ -64,7 +64,7 @@
   ],
   "temporal_coverage": {
     "start": "2016-04-01",
-    "end": "2025-12-31"
+    "end": "2026-12-31"
   },
   "licenses": [
     {
@@ -111,6 +111,11 @@
       "id": "zbp_zip_codes",
       "title": "U.S. Census Bureau Statistical ZIP and city labels 2023",
       "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/zbp23totals.zip"
+    },
+    {
+      "id": "tiger",
+      "title": "U.S. Census Bureau TIGER/Line® ADDRFEAT 2026",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ADDRFEAT/"
     }
   ],
   "contributors": [

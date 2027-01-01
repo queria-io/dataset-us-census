@@ -16,4 +16,5 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: uv sync
       - run: uv run python -c "import main; main.fetch()"
+      - run: uv run python ci/ci_road.py
       - run: uv run dbt build --profiles-dir ci
